@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VPN接続依頼</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+    padding: 32px 24px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-size: 20px;
+    color: #1E3A8A;
+    margin-bottom: 24px;
+  }
+  .info {
+    text-align: left;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.8;
+  }
+  .info span { color: #1e293b; font-weight: 600; }
+  label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 24px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: #0284C7; }
+  .btn {
+    width: 100%;
+    padding: 16px;
+    background: #1E3A8A;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn:active { background: #0284C7; }
+  .note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>VPN接続依頼</h1>
+
+  <div class="info">
+    <span>氏名:</span> 古屋 貴一<br>
+    <span>メール:</span> t-furuya@hokenss.co.jp<br>
+    <span>理由:</span> 移動中・待機中・外出先で業務を行うため<br>
+    <span>利用開始:</span> <span id="dateDisplay">-</span>
+  </div>
+
+  <form action="https://form.os7.biz/form/submit" method="post" id="vpnForm">
+    <!-- 固定値 -->
+    <input type="hidden" name="form_id" value="153770">
+    <input type="hidden" name="encoding_test" value="テスト">
+    <input type="hidden" name="base_url" value="https://form.os7.biz/">
+    <input type="hidden" name="urlhash" value="f/f6ea5338/">
+    <input type="hidden" name="oid" value="1020185">
+    <input type="hidden" name="seimei1" value="古屋">
+    <input type="hidden" name="seimei2" value="貴一">
+    <input type="hidden" name="mail" value="t-furuya@hokenss.co.jp">
+    <input type="hidden" name="free3" value="移動中・待機中・外出先で業務を行うため">
+
+    <input type="hidden" name="free1" id="free1">
+
+    <button type="button" class="btn" onclick="submitForm()">VPN申請する</button>
+  </form>
+
+  <p class="note">※ 月曜18時に開通、翌週日曜まで有効</p>
+</div>
+
+<script>
+  // アクセスした日の日付を自動セット
+  (function() {
+    var today = new Date();
+    var y = today.getFullYear();
+    var m = today.getMonth() + 1;
+    var d = today.getDate();
+    var dateStr = y + '/' + m + '/' + d;
+    document.getElementById('free1').value = dateStr;
+    document.getElementById('dateDisplay').textContent = dateStr;
+  })();
+
+  function submitForm() {
+    var date = document.getElementById('free1').value;
+    if (confirm('VPN申請しますか？\n\n利用開始: ' + date)) {
+      document.getElementById('vpnForm').submit();
+    }
+  }
+</script>
+
+</body>
+</html>
